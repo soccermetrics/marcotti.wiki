@@ -1,0 +1,24 @@
+* [Installation][install]
+* [Testing][test]
+* Contribute
+* Best Practices
+* Common Data Models
+    * [Overview][overview]
+    * [Personnel][personnel]
+    * [Match][match]
+    * [Match Events][events]
+    * [Player Statistics][stats]
+* [Club Data Models][club]
+* [National Team Data Models][natl]
+* [Enumerated Types][enums]
+
+[install]: https://github.com/soccermetrics/marcotti/wiki/Installation
+[test]: https://github.com/soccermetrics/marcotti/wiki/Testing
+[overview]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Overview
+[personnel]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Personnel
+[match]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Match
+[events]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Events
+[stats]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Statistics
+[club]: https://github.com/soccermetrics/marcotti/wiki/Club-Data-Models
+[natl]: https://github.com/soccermetrics/marcotti/wiki/National-Data-Models
+[enums]: https://github.com/soccermetrics/marcotti/wiki/Enumerated-Types
