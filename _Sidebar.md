@@ -20,5 +20,5 @@
 [events]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Events
 [stats]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Statistics
 [club]: https://github.com/soccermetrics/marcotti/wiki/Club-Data-Models
-[natl]: https://github.com/soccermetrics/marcotti/wiki/National-Data-Models
+[natl]: https://github.com/soccermetrics/marcotti/wiki/National-Team-Data-Models
 [enums]: https://github.com/soccermetrics/marcotti/wiki/Enumerated-Types
