@@ -1,3 +1,4 @@
+* [Home][home]
 * [Installation][install]
 * [Testing][test]
 * Contribute
@@ -12,6 +13,7 @@
 * [National Team Data Models][natl]
 * [Enumerated Types][enums]
 
+[home]: https://github.com/soccermetrics/marcotti/wiki
 [install]: https://github.com/soccermetrics/marcotti/wiki/Installation
 [test]: https://github.com/soccermetrics/marcotti/wiki/Testing
 [overview]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Overview
