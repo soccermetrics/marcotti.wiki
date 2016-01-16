@@ -16,28 +16,27 @@ To create a database configuration file, copy `models\config\local.skel` to a Py
 
 For server-based backends (e.g. MS-SQL, MySQL, PostgreSQL, etc), all of the class attributes must be filled:
 
-   ```python
-    from marcotti.models.config import Config
+```python
+from marcotti.models.config import Config
 
-    class LocalConfig(Config):
+class LocalConfig(Config):
 
-        DIALECT = 'postgresql'  # dialect name in SQLAlchemy
-        DBNAME = 'my-football-db'  # name of database on server
-        
-        DBUSER = 'dbuser'  # database user login
-        DBPASSWD = 'dbpass' # database user password
-        HOSTNAME = 'localhost' # database hostname
-        PORT = 5432  # database port (check your specific backend)
-   ```
+    DIALECT = 'postgresql'  # dialect name in SQLAlchemy
+    DBNAME = 'my-football-db'  # name of database on server
+    
+    DBUSER = 'dbuser'  # database user login
+    DBPASSWD = 'dbpass' # database user password
+    HOSTNAME = 'localhost' # database hostname
+    PORT = 5432  # database port (check your specific backend)
+```
 
 If you're using SQLite, which is serverless, only the `DIALECT` and `DBNAME` attributes are filled:
 
-   ```python   
-   class LocalConfig(Config):
-        DIALECT = 'sqlite'  # dialect name in SQLAlchemy
-        DBNAME = '/path/to/football.db'  # name of database file
-        
-   ```
+```python   
+class LocalConfig(Config):
+    DIALECT = 'sqlite'  # dialect name in SQLAlchemy
+    DBNAME = '/path/to/football.db'  # name of database file
+```
 
 The dialect names are set by SQLAlchemy:
 
@@ -59,7 +58,7 @@ You can create multiple configuration settings by subclassing `Config` and popul
 In order to create the database tables, the database must exist first.  For example, a PostgreSQL database is created
 by the following command-line statement:
 
-        $ createdb my-football-db
+    $ createdb my-football-db
         
 The specific command will vary with the database backend, so consult your preferred database's documentation.
 
@@ -75,12 +74,12 @@ To create tables in the database, import the database configuration, `ClubSchema
 `models\club.py` or `models\national.py`, and the `Marcotti` class from the `interface` module to create tables 
 with the schema:
 
-    ```python
-    from marcotti.models.config.local import LocalConfig
-    from marcotti.models.club import ClubSchema
-    from marcotti.interface import Marcotti
-    
+```python
+from marcotti.models.config.local import LocalConfig
+from marcotti.models.club import ClubSchema
+from marcotti.interface import Marcotti
 
-    marcotti = Marcotti(LocalConfig())
-    marcotti.create_db(ClubSchema)
-    ```
+
+marcotti = Marcotti(LocalConfig())
+marcotti.create_db(ClubSchema)
+```
