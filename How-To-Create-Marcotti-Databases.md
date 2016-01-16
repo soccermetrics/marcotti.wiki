@@ -1,0 +1,86 @@
+There are two types of databases that can be created with the Marcotti data schemas:
+
+* **Club** databases, for matches involving club teams
+* **National Team** databases, for matches involving national selections.
+
+In order to create a Marcotti database, we follow these steps:
+
+* Complete the database configuration settings
+* Create an empty database
+* Create tables using one of the Marcotti schemas
+
+
+## Setting the Database Configuration
+
+To create a database configuration file, copy `models\config\local.skel` to a Python file and populate it.  
+
+For server-based backends (e.g. MS-SQL, MySQL, PostgreSQL, etc), all of the class attributes must be filled:
+
+   ```python
+    from marcotti.models.config import Config
+
+    class LocalConfig(Config):
+
+        DIALECT = 'postgresql'  # dialect name in SQLAlchemy
+        DBNAME = 'my-football-db'  # name of database on server
+        
+        DBUSER = 'dbuser'  # database user login
+        DBPASSWD = 'dbpass' # database user password
+        HOSTNAME = 'localhost' # database hostname
+        PORT = 5432  # database port (check your specific backend)
+   ```
+
+If you're using SQLite, which is serverless, only the `DIALECT` and `DBNAME` attributes are filled:
+
+   ```python   
+   class LocalConfig(Config):
+        DIALECT = 'sqlite'  # dialect name in SQLAlchemy
+        DBNAME = '/path/to/football.db'  # name of database file
+        
+   ```
+
+The dialect names are set by SQLAlchemy:
+
+Dialect Name | Database Backend
+-------------|------------------
+firebird | Firebird
+mssql | Microsoft SQL Server
+mysql | MySQL
+oracle | Oracle
+postgresql | PostgreSQL
+sybase | Sybase DB (SAP ASE)
+sqlite | SQLite
+
+
+You can create multiple configuration settings by subclassing `Config` and populating the attributes.
+
+## Create an Empty Database
+
+In order to create the database tables, the database must exist first.  For example, a PostgreSQL database is created
+by the following command-line statement:
+
+        $ createdb my-football-db
+        
+The specific command will vary with the database backend, so consult your preferred database's documentation.
+
+Creating an empty SQLite database is as simple as creating an empty file -- the `touch` command in Unix, or a New File 
+selection in the file browser of your choice.
+
+## Create Database Tables
+
+The Marcotti package comes with an `interface` module that makes a connection to the database, creates tables in the 
+database, and creates sessions that allows you to make insertions, queries, and other changes.
+
+To create tables in the database, import the database configuration, `ClubSchema` or `NatlSchema` objects from 
+`models\club.py` or `models\national.py`, and the `Marcotti` class from the `interface` module to create tables 
+with the schema:
+
+    ```python
+    from marcotti.models.config.local import LocalConfig
+    from marcotti.models.club import ClubSchema
+    from marcotti.interface import Marcotti
+    
+
+    marcotti = Marcotti(LocalConfig())
+    marcotti.create_db(ClubSchema)
+    ```
