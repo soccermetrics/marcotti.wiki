@@ -55,17 +55,17 @@ match | Matches | | Reference to Matches object
 The **MatchLineups** common data model contains match lineup attributes that are present in Club and National Team 
 lineups.
 
-Attribute | Type | Field Parameters | Description
-----------|------|------------------|------------
-id | Integer | | Unique ID of match lineup record
-is_starting | Boolean | | Indicate player in starting lineup (default False)
-is_captain | Boolean | | Indicate designated captain at start (default False)
-match_id | Integer| | _Foreign Key (Matches)_: Unique ID of match
-player_id | Integer | | _Foreign Key (Players)_: Unique ID of player
-position_id | Integer | | _Foreign Key (Positions)_: Unique ID of player position
-match | Matches | | Reference to Matches object
-player | Players | | Reference to Players object
-position | Positions | | Reference to Positions object
+Attribute | Type | Description
+----------|------|------------
+id | Integer | Unique ID of match lineup record
+is_starting | Boolean | Indicate player in starting lineup (default False)
+is_captain | Boolean | Indicate designated captain at start (default False)
+match_id | Integer| _Foreign Key (Matches)_: Unique ID of match
+player_id | Integer | _Foreign Key (Players)_: Unique ID of player
+position_id | Integer | _Foreign Key (Positions)_: Unique ID of player position
+match | Matches | Reference to Matches object
+player | Players | Reference to Players object
+position | Positions | Reference to Positions object
 
 ### full_name
 

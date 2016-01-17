@@ -74,10 +74,10 @@ lineup_in | MatchLineups | | Reference to MatchLineup object
 
 The **PenaltyShootouts** data model contains attributes associated with penalty shootouts at the end of the match.
 
-Attribute | Type | Field Parameter | Description
-----------|------|-----------------|-------------
-id | Integer | | Unique ID of penalty shootout event
-round | Integer | | Round of penalty kick shootout
-outcome | ShotOutcomeType | | Final outcome of penalty kick 
-lineup_id | Integer | | _Foreign Key (MatchLineups)_: Player in match lineup who took penalty
-lineup | MatchLineups | | Reference to MatchLineup object
+Attribute | Type | Description
+----------|------|-------------
+id | Integer | Unique ID of penalty shootout event
+round | Integer | Round of penalty kick shootout
+outcome | ShotOutcomeType | Final outcome of penalty kick 
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup who took penalty
+lineup | MatchLineups | Reference to MatchLineup object
