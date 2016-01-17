@@ -18,6 +18,7 @@ Referees).
 
 Attribute | Type | Field Parameters | Description
 ----------|------|---|----------
+id | Integer | | Unique ID of person
 first_name | Unicode | 40-char limit | First name (_required_)
 middle_name | Unicode | 40-char limit | Middle name(s)
 last_name | Unicode | 40-char limit | Primary surname (_required_)
@@ -25,7 +26,7 @@ second_last_name | Unicode | 40-char limit | Second surname, usually a matronymi
 nick_name | Unicode | 40-char limit | Nickname by which player is popularly known
 birth_date | Date | 40-char limit | Date of birth (_required_)
 order | NameOrderType | | Naming order (default Western)
-country_id | Integer | | Unique ID of country, either of birth or national team
+country_id | Integer | | _Foreign Key (Countries)_: Country of person, either of birth or national team
 country | Countries | | Reference to country object
 
 ### full_name
@@ -65,7 +66,7 @@ The **Managers** data model inherits from the **Persons** model and contains att
 Attribute | Type | Description
 ----------|------|----------
 manager_id | Integer | Unique ID of manager
-person_id | Integer | Unique ID of person
+person_id | Integer | _Foreign Key (Persons)_: Link to person's data record
 
 
 ## [Players](#players)
@@ -75,8 +76,8 @@ The **Players** data model inherits from the **Persons** model and contains attr
 Attribute | Type | Description
 ----------|------|----------
 player_id | Integer | Unique ID of player
-person_id | Integer | Unique ID of person
-position_id | Integer | Unique ID of player position
+person_id | Integer | _Foreign Key (Persons)_: Link to person's data record
+position_id | Integer | _Foreign Key (Positions)_: Player's default position
 position | Positions | Reference to Positions object
 
 
@@ -86,10 +87,11 @@ The **PlayerHistory** data model contains a player's physical history.
 
 Attribute | Type | Field Parameter | Description
 ----------|------|-----------------|-------------
+id | Integer | | Unique ID of physical history record of player
 height | Numeric | 0.00 to 2.50 | Height of player, in meters
 weight | Numeric | 0 to 150 | Weight of player, in kilograms
 date | Date | | Effective date of player physical record
-player_id | Integer | | Unique ID of player
+player_id | Integer | | _Foreign Key (Players)_: Player to whom physical history relates
 player | Players | | Reference to Player object
 
 
@@ -100,7 +102,7 @@ The **Referees** data model inherits from the **Persons** model and contains att
 Attribute | Type | Description
 ----------|------|----------
 referee_id | Integer | Unique ID of referee
-person_id | Integer | Unique ID of person
+person_id | Integer | _Foreign Key (Persons)_: Link to person's data record
 
 
 ## [Positions](#positions)
@@ -109,6 +111,7 @@ The **Positions** data model contains player position name and category.
 
 Attribute | Type | Field Parameter | Description
 ----------|------|---|-------
+id | Integer | | Unique ID of player position
 name | Unicode | 20-char limit | Name of player position (_required_)
 type | PositionType | | Player position category
 
