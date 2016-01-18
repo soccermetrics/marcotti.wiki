@@ -10,7 +10,8 @@ Contents:
 ## [Matches](#match-base)
 
 The **Matches** data model contains high-level data about the football match that are common to Club and 
-National Team match data models.
+National Team match data models.  This model should not be used directly; instead use the match data models specific 
+to Club and National Team schemas.
 
 Attribute | Type | Field Parameters | Description
 ----------|------|------------------|------------
@@ -53,7 +54,8 @@ match | Matches | | Reference to Matches object
 ## [Match Lineups](#match-lineup)
 
 The **MatchLineups** common data model contains match lineup attributes that are present in Club and National Team 
-lineups.
+lineups.  This model should not be used directly; instead use the **ClubMatchLineups** and **NationalMatchLineups** 
+data models.
 
 Attribute | Type | Description
 ----------|------|------------

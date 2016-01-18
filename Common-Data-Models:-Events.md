@@ -23,7 +23,6 @@ event | ShotEventType | | The event that resulted in the shot on goal
 lineup_id | Integer | | _Foreign Key (MatchLineups)_: Player in match lineup who scored goal
 lineup | MatchLineups | | Reference to MatchLineup object
 
-
 ## [Penalties](#penalties)
 
 The **Penalties** data model tracks all penalty events in the football match, including the foul that resulted in the
@@ -39,7 +38,6 @@ outcome | ShotOutcomeType | | Final outcome of penalty kick
 lineup_id | Integer | | _Foreign Key (MatchLineups)_: Player in match lineup who took penalty
 lineup | MatchLineups | | Reference to MatchLineup object
 
-
 ## [Bookables](#bookables)
 
 The **Bookables** data model contains all bookings (cautions and ejections) of on-field players in the football match.
@@ -54,7 +52,6 @@ outcome | ShotOutcomeType | | Final outcome of penalty kick
 lineup_id | Integer | | _Foreign Key (MatchLineups)_: Player in match lineup who received foul
 lineup | MatchLineups | | Reference to MatchLineup object
 
-
 ## [Substitutions](#subs)
 
 The **Substitutions** data model tracks all player substitutions and withdrawals during the football match.
@@ -68,7 +65,6 @@ lineup_out_id | Integer | | _Foreign Key (MatchLineups)_: Player in match lineup
 lineup_out | MatchLineups | | Reference to MatchLineup object
 lineup_in_id | Integer | | _Foreign Key (MatchLineups)_: Player in match lineup who is entering match (Optional)
 lineup_in | MatchLineups | | Reference to MatchLineup object
-
 
 ## [Penalty Shootouts](#shootouts)
 
