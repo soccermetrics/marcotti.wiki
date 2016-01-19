@@ -83,3 +83,20 @@ from marcotti.interface import Marcotti
 marcotti = Marcotti(LocalConfig())
 marcotti.create_db(ClubSchema)
 ```
+
+## Populating Validation Data
+
+Marcotti ships with data that is used to populate the remaining validation models that can't be converted to 
+enumerated types.  The data is in CSV and JSON formats. 
+
+Data File            | Data Model
+-------------------- | ----------
+countries.[csv,json] | Countries
+positions.[csv,json] | Positions
+surfaces.[csv,json]  | Surfaces
+timezones.[csv,json] | Timezones
+
+## Ingestion Tools
+
+This section will contain information on data ingestion tools for Marcotti, which will probably have to be its own 
+page in the future.
