@@ -2,8 +2,8 @@
 * [Installation][install]
 * [Testing][test]
 * [Creating Databases][databases]
-* Contribute
-* Best Practices
+* [Contribute][contribute]
+* [Best Practices][cookbook]
 * Common Data Models
     * [Overview][overview]
     * [Personnel][personnel]
@@ -18,6 +18,8 @@
 [install]: https://github.com/soccermetrics/marcotti/wiki/Installation
 [test]: https://github.com/soccermetrics/marcotti/wiki/Testing
 [databases]: https://github.com/soccermetrics/marcotti/wiki/How-To-Create-Marcotti-Databases
+[contribute]: https://github.com/soccermetrics/marcotti/wiki/Contributing-to-Marcotti
+[cookbook]: https://github.com/soccermetrics/marcotti/wiki/Marcotti-Best-Practices-and-Cookbook
 [overview]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Overview
 [personnel]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Personnel
 [match]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Match
