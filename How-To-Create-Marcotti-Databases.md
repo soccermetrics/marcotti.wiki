@@ -84,10 +84,12 @@ marcotti = Marcotti(LocalConfig())
 marcotti.create_db(ClubSchema)
 ```
 
-## Populating Validation Data
+Now, most of the entities with pre-defined values, such as Confederations, Naming Order, and Fouls, are defined as 
+custom data types.  There are four remaining entities that can't be converted to enumerated types as easily -- 
+**Countries**, **Positions**, **Surfaces**, and **Timezones** -- so these are implemented as lookup tables and loaded
+in the `create_db()` method.
 
-Marcotti ships with data that is used to populate the remaining validation models that can't be converted to 
-enumerated types.  The data is in CSV and JSON formats. 
+For reference, the validation data is found in the `data` folder.
 
 Data File            | Data Model
 -------------------- | ----------
@@ -96,7 +98,10 @@ positions.[csv,json] | Positions
 surfaces.[csv,json]  | Surfaces
 timezones.[csv,json] | Timezones
 
-## Ingestion Tools
+## Loading Data into Marcotti Database
 
-This section will contain information on data ingestion tools for Marcotti, which will probably have to be its own 
-page in the future.
+Marcotti ships with Extract, Transform, and Load (ETL) tools to preprocess and load match data into the Marcotti 
+databases.  They currently load data from club league competitions only, but they will be expanded to the full 
+range of competitions modeled by Marcotti.  More information can be found in the [ETL section][etl].
+
+[etl]: https://github.com/soccermetrics/marcotti/wiki/Marcotti-Data-Extraction--Transformation--Loading-Tool
