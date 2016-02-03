@@ -104,4 +104,4 @@ Marcotti ships with Extract, Transform, and Load (ETL) tools to preprocess and l
 databases.  They currently load data from club league competitions only, but they will be expanded to the full 
 range of competitions modeled by Marcotti.  More information can be found in the [ETL section][etl].
 
-[etl]: https://github.com/soccermetrics/marcotti/wiki/Marcotti-Data-Extraction--Transformation--Loading-Tool
+[etl]: https://github.com/soccermetrics/marcotti/wiki/Marcotti-Data-Extraction\-Transformation\-Loading-Tool
