@@ -35,6 +35,7 @@ right_foot | Right foot |
 foot | Foot | Don't know which one
 head | Head |
 chest | Chest |
+other | Other | Body part other than feet, chest, or head
 unknown | Unknown | Don't know which body part
 
 
