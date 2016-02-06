@@ -24,7 +24,7 @@ The **CompetitionMap** data model maps between competition records of the Marcot
 
 Attribute | Type | Description
 ----------|------|-------------
-local_id | Integer | Unique ID of competition in Marcotti database
+local_id | Integer | _Foreign Key (Competitions)_: Competition in Marcotti database
 remote_id | Integer | Unique ID of competition in data supplier database
 supplier_id | Integer | _Foreign Key (Suppliers)_: Data supplier
 
@@ -32,11 +32,13 @@ The `local_id`, `remote_id`, and `supplier_id` fields form a composite primary k
 
 ## [Club Map](#clubs)
 
-The **ClubMap** data model maps between club records of the Marcotti and data supplier databases.
+The **ClubMap** data model maps between club records of the Marcotti and data supplier databases.  
+
+(Only present in club Marcotti database schemas.)
 
 Attribute | Type | Description
 ----------|------|-------------
-local_id | Integer | Unique ID of club in Marcotti database
+local_id | Integer | _Foreign Key (Clubs)_: Club in Marcotti database
 remote_id | Integer | Unique ID of club in data supplier database
 supplier_id | Integer | _Foreign Key (Suppliers)_: Data supplier
 
@@ -48,7 +50,7 @@ The **PlayerMap** data model maps between player records of the Marcotti and dat
 
 Attribute | Type | Description
 ----------|------|-------------
-local_id | Integer | Unique ID of player in Marcotti database
+local_id | Integer | _Foreign Key (Players)_: Player in Marcotti database
 remote_id | Integer | Unique ID of player in data supplier database
 supplier_id | Integer | _Foreign Key (Suppliers)_: Data supplier
 
@@ -56,11 +58,11 @@ The `local_id`, `remote_id`, and `supplier_id` fields form a composite primary k
 
 ## [Position Map](#positions)
 
-The **PositionMap** data model maps between position records of the Marcotti and data supplier databases.
+The **PositionMap** data model maps between player position records of the Marcotti and data supplier databases.
 
 Attribute | Type | Description
 ----------|------|-------------
-local_id | Integer | Unique ID of position in Marcotti database
+local_id | Integer | _Foreign Key (Positions)_: Player position in Marcotti database
 remote_id | Integer | Unique ID of position in data supplier database
 supplier_id | Integer | _Foreign Key (Suppliers)_: Data supplier
 
