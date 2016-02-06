@@ -13,6 +13,7 @@
     * [Player Statistics][stats]
 * [Club Data Models][club]
 * [National Team Data Models][natl]
+* [Data Supplier Data Models][suppliers]
 * [Enumerated Types][enums]
 
 [home]: https://github.com/soccermetrics/marcotti/wiki
@@ -29,4 +30,5 @@
 [stats]: https://github.com/soccermetrics/marcotti/wiki/Common-Data-Models:-Statistics
 [club]: https://github.com/soccermetrics/marcotti/wiki/Club-Data-Models
 [natl]: https://github.com/soccermetrics/marcotti/wiki/National-Team-Data-Models
+[suppliers]: https://github.com/soccermetrics/marcotti/wiki/Supplier-Data-Models
 [enums]: https://github.com/soccermetrics/marcotti/wiki/Enumerated-Types
