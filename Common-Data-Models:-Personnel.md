@@ -18,7 +18,7 @@ Referees).
 
 Attribute | Type | Field Parameters | Description
 ----------|------|---|----------
-id | Integer | | Unique ID of person
+person_id | Integer | | Unique ID of person
 first_name | Unicode | 40-char limit | First name (_required_)
 middle_name | Unicode | 40-char limit | Middle name(s)
 last_name | Unicode | 40-char limit | Primary surname (_required_)
@@ -65,7 +65,7 @@ The **Managers** data model inherits from the **Persons** model and contains att
 
 Attribute | Type | Description
 ----------|------|----------
-manager_id | Integer | Unique ID of manager
+id | Integer | Unique ID of manager
 person_id | Integer | _Foreign Key (Persons)_: Link to person's data record
 
 
@@ -75,7 +75,7 @@ The **Players** data model inherits from the **Persons** model and contains attr
 
 Attribute | Type | Description
 ----------|------|----------
-player_id | Integer | Unique ID of player
+id | Integer | Unique ID of player
 person_id | Integer | _Foreign Key (Persons)_: Link to person's data record
 position_id | Integer | _Foreign Key (Positions)_: Player's default position
 position | Positions | Reference to Positions object
@@ -101,7 +101,7 @@ The **Referees** data model inherits from the **Persons** model and contains att
 
 Attribute | Type | Description
 ----------|------|----------
-referee_id | Integer | Unique ID of referee
+id | Integer | Unique ID of referee
 person_id | Integer | _Foreign Key (Persons)_: Link to person's data record
 
 
