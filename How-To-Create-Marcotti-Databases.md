@@ -12,12 +12,12 @@ In order to create a Marcotti database, we follow these steps:
 
 ## Setting the Database Configuration
 
-To create a database configuration file, copy `models\config\local.skel` to a Python file and populate it.  
+To create a database configuration file, copy `local.skel` to a Python file and populate it.  
 
 For server-based backends (e.g. MS-SQL, MySQL, PostgreSQL, etc), all of the class attributes must be filled:
 
 ```python
-from marcotti.models.config import Config
+from config import Config
 
 class LocalConfig(Config):
 
@@ -75,7 +75,7 @@ To create tables in the database, import the database configuration, `ClubSchema
 with the schema:
 
 ```python
-from marcotti.models.config.local import LocalConfig
+from local import LocalConfig
 from marcotti.models.club import ClubSchema
 from marcotti.interface import Marcotti
 

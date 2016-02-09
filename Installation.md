@@ -12,7 +12,7 @@ Instructions:
         $ mkvirtualenv marcotti
         (marcotti) $ pip install -r requirements.txt
     
-2. Copy `models\config\local.skel` to `models\config\local.py` and populate it.  Alternative configuration
+2. Copy `local.skel` to `local.py` and populate it.  Alternative configuration
    settings can be created by subclassing `LocalConfig` and overwriting the attributes.
     
    ```python
