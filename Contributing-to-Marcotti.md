@@ -1,5 +1,6 @@
 All contributions, bug reports, bug fixes, documentation improvements, enhancements, and ideas are welcome, with the 
-exception of contributions regarding sport betting.
+exception of contributions regarding sport betting.  A separate repository will be created to include modules for 
+sport betting and trading.
 
 ## Bug Reports
 
@@ -35,6 +36,6 @@ Things you need to do (this will be fleshed out later):
 
 The documentation is in two parts: this wiki, and the docstrings in the code itself.
 
-The wiki is written in Github Flavored Markdown, and the docstrings are written in reStructuredText.
+The wiki is written in GitHub Flavored Markdown, and the docstrings are written in reStructuredText.
 
 Rewriting sections for clarity is greatly appreciated, and is a simple way to contribute.  

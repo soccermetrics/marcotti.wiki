@@ -28,6 +28,10 @@ class LocalConfig(Config):
     DBPASSWD = 'dbpass' # database user password
     HOSTNAME = 'localhost' # database hostname
     PORT = 5432  # database port (check your specific backend)
+    
+    # Define start and end years in database.
+    START_YEAR = 2000
+    END_YEAR = 2018   
 ```
 
 If you're using SQLite, which is serverless, only the `DIALECT` and `DBNAME` attributes are filled:
@@ -50,6 +54,8 @@ postgresql | PostgreSQL
 sybase | Sybase DB (SAP ASE)
 sqlite | SQLite
 
+Start and end years are defined in the configuration with the `START_YEAR` and `END_YEAR` variables; these are used to 
+load a range of seasons in the database.
 
 You can create multiple configuration settings by subclassing `Config` and populating the attributes.
 
@@ -84,10 +90,16 @@ marcotti = Marcotti(LocalConfig())
 marcotti.create_db(ClubSchema)
 ```
 
-Now, most of the entities with pre-defined values, such as Confederations, Naming Order, and Fouls, are defined as 
+Most of the entities with pre-defined values, such as Confederations, Naming Order, and Fouls, are defined as 
 custom data types.  There are four remaining entities that can't be converted to enumerated types as easily -- 
 **Countries**, **Positions**, **Surfaces**, and **Timezones** -- so these are implemented as lookup tables and loaded
-in the `create_db()` method.
+in the `create_db()` method.  A fifth table, the **Seasons** table, is loaded with a range of years to represent 
+calendar- and split-year seasons.
+
+If the `interface` module is run from the command line, it will create the tables in the database and populate the 
+remaining validation tables:
+
+    $ python interface.py
 
 For reference, the validation data is found in the `data` folder.
 
@@ -101,7 +113,55 @@ timezones.[csv,json] | Timezones
 ## Loading Data into Marcotti Database
 
 Marcotti ships with Extract, Transform, and Load (ETL) tools to preprocess and load match data into the Marcotti 
-databases.  They currently load data from club league competitions only, but they will be expanded to the full 
-range of competitions modeled by Marcotti.  More information can be found in the [ETL section][etl].
+databases.  They currently load CSV data from club league competitions only, but they will be expanded to the full 
+range of competitions modeled by Marcotti.  
+
+It's necessary to set the following ETL-related variables in the local configuration class:
+
+```python
+class LocalConfig(Config):
+    # ...
+    VENUE_EFF_DATE = ''
+    COMPETITION_NAME = u''
+    SEASON_NAME = ''
+    DATA_SUPPLIER = u''
+
+    # Define CSV data files
+    CSV_DATA_DIR = '/path/to/data'
+    CSV_DATA = {
+        'Supplier': [
+            ('Supplier', 'Suppliers.csv')
+        ],
+        'Overview': [
+            ('Competitions', 'Competitions.csv'),
+            ('Clubs', 'Clubs.csv'),
+            ('Venues', 'Venues.csv')
+        ],
+        'Personnel': [
+            ('Positions', 'Positions.csv'),
+            ('Players', 'Players.csv'),
+            ('Managers', 'Managers.csv'),
+            ('Referees', 'Referees.csv')
+        ],
+        'Match': [
+            ('Matches', 'Matches.csv'),
+            ('Lineups', 'MatchLineups.csv'),
+            ('Goals', 'Goals.csv'),
+            ('Penalties', 'Penalties.csv'),
+            ('Bookables', 'Bookables.csv'),
+            ('Substitutions', 'Substitutions.csv'),
+            ('PlayerStats', 'PlayerStats.csv')
+        ]
+    }
+```
+
+Data must be loaded into the table in order: first `Suppliers`, then `Overview` and `Personnel`, and finally the 
+`Match` group.  Within these groups, the models are loaded in the order listed in the `CSV_DATA` dictionary. 
+
+To run the loader, execute the following command line:
+
+    $ python loader.py
+
+More information can be found in the [ETL section][etl].
 
 [etl]: https://github.com/soccermetrics/marcotti/wiki/Marcotti-Data-ETL-Tool
