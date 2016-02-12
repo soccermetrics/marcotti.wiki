@@ -1,189 +1,66 @@
 This page will display stat summary tables related to Passes.
 
-# Passes
+## Passes
 
 This table tracks cumulative statistical data related to passing actions by a player.
 
-<table border="0" cellspacing="0"><colgroup width="auto"></colgroup> <colgroup width="auto"></colgroup>
-<tbody>
-<tr>
-<td align="LEFT" height="16"><strong>Field</strong></td>
-<td align="LEFT"><strong>Description</strong></td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Lineup Player</td>
-<td align="LEFT">Player in match lineup</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful</td>
-<td align="LEFT">All passes that are successfully controlled by a teammate</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful</td>
-<td align="LEFT">All passes that are not successfully controlled by a teammate</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful (excl. corner crosses)</td>
-<td align="LEFT">All successful passes, excluding crosses that result from corners</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful (excl. corner crosses)</td>
-<td align="LEFT">All unsuccessful passes, excluding crosses that result from corners</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful longballs</td>
-<td align="LEFT">All successful long passes (30 meters or more)</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful longballs</td>
-<td align="LEFT">All unsuccessful long passes</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful lay-off passes</td>
-<td align="LEFT">All successful lay-off passes</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful lay-off passes</td>
-<td align="LEFT">All unsuccessful lay-off passes</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total through balls</td>
-<td align="LEFT">All passes between a group of defenders toward a teammate</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total key passes</td>
-<td align="LEFT">All passes deemed “key” to buildup or team strategy</td>
-</tr>
-</tbody>
-</table>
+Attribute | Type | Description
+----------|------|-------------
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup
+total_success | Integer| All passes that are successfully controlled by a teammate 
+total_failure | Integer| All passes that are not successfully controlled by a teammate 
+total_no_cc_success | Integer| All successful passes, excluding crosses that result from corners 
+total_no_cc_failure | Integer| All unsuccessful passes, excluding crosses that result from corners 
+longball_success | Integer| All successful long passes (30 meters or more) 
+longball_failure | Integer| All unsuccessful long passes 
+layoffs_success | Integer| All successful lay-off passes 
+layoffs_failure | Integer| All unsuccessful lay-off passes 
+throughballs | Integer| All passes between a group of defenders toward a teammate 
+important_passes | Integer| All passes deemed important to buildup or team strategy 
 
-# PassDirections
+
+## PassDirections
 
 This table tracks the number of passes made in a given direction on the field, assuming that a team will move from its own goal toward its opponent's goal.  Some passes are played forward and toward a flank; in these situations two fields would be updated.
 
-<table border="0" cellspacing="0"><colgroup width="auto"></colgroup> <colgroup width="auto"></colgroup>
-<tbody>
-<tr>
-<td align="LEFT" height="16"><strong>Field</strong></td>
-<td align="LEFT"><strong>Description</strong></td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Lineup Player</td>
-<td align="LEFT">Player in match lineup</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total passes forward</td>
-<td align="LEFT">Total passes played toward opponent's goal</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total passes backward</td>
-<td align="LEFT">Total passes played toward own goal</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total passes left</td>
-<td align="LEFT">Total passes played toward left touch line</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total passes right</td>
-<td align="LEFT">Total passes played toward right touch line</td>
-</tr>
-</tbody>
-</table>
+Attribute | Type | Description
+----------|------|-------------
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup
+pass_forward | Integer| Total passes played toward opponent's goal 
+pass_backward | Integer| Total passes played toward own goal 
+pass_left | Integer| Total passes played toward left touch line 
+pass_right | Integer| Total passes played toward right touch line 
 
-# PassLengths
+
+## PassLengths
 
 This table tracks the number of successful and unsuccessful passes made of varying lengths.  The threshold between short, long, and flicked-on passes is set by the data collector.
 
-<table border="0" cellspacing="0"><colgroup width="auto"></colgroup> <colgroup width="auto"></colgroup>
-<tbody>
-<tr>
-<td align="LEFT" height="16"><strong>Field</strong></td>
-<td align="LEFT"><strong>Description</strong></td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Lineup Player</td>
-<td align="LEFT">Player in match lineup</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful short passes</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful short passes</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful long passes</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful long passes</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful flick-on passes</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful flick-on passes</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-</tbody>
-</table>
+Attribute | Type | Description
+----------|------|-------------
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup
+short_success | Integer|"Short" length passes that reach a teammate
+short_failure | Integer|"Short" length passes that do not reach a teammate
+long_success | Integer|"Long" length passes that reach a teammate
+long_failure | Integer|"Long" length passes that do not reach a teammate
+flickon_success | Integer| Re-directed passes that reach a teammate 
+flickon_failure | Integer| Re-directed passes that do not reach a teammate  
 
-# PassLocations
+
+## PassLocations
 
 This table tracks the number of successful and unsuccessful passes initiated from various sectors of the pitch.
 
-<table border="0" cellspacing="0"><colgroup width="auto"></colgroup> <colgroup width="auto"></colgroup>
-<tbody>
-<tr>
-<td align="LEFT" height="16"><strong>Field</strong></td>
-<td align="LEFT"><strong>Description</strong></td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Lineup Player</td>
-<td align="LEFT">Player in match lineup</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful passes (own half)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful passes (own half)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful passes (opp half)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful passes (opp half)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful passes (defensive third)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful passes (defensive third)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful passes (middle third)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful passes (middle third)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total successful passes (final third)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Total unsuccessful passes (final third)</td>
-<td align="LEFT">Self-explanatory</td>
-</tr>
-</tbody>
-</table>
+Attribute | Type | Description
+----------|------|-------------
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup
+ownhalf_success | Integer| Passes initiated from own half that reach a teammate 
+ownhalf_failure | Integer| Passes initiated from own half that do not reach a teammate  
+opphalf_success | Integer| Passes initiated from opposition half that reach a teammate 
+opphalf_failure | Integer| Passes initiated from opposition half that do not reach a teammate 
+defthird_success | Integer| Passes initiated from defensive third of field that reach a teammate 
+defthird_failure | Integer| Passes initiated from defensive third of field that do not reach a teammate 
+midthird_success | Integer| Passes initiated from middle third of field that reach a teammate 
+midthird_failure | Integer| Passes initiated from middle third of field that do not reach a teammate 
+finthird_success | Integer| Passes initiated from final third of field that reach a teammate 
+finthird_failure | Integer| Passes initiated from final third of field that do not reach a teammate 

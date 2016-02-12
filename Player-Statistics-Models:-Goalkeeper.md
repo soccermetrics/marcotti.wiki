@@ -1,125 +1,51 @@
 This page displays stat summary tables for Goalkeeper actions.
 
-# Allowed Shots
+## Allowed Shots
 
 This table tracks statistical data related to shots faced by a goalkeeper.
 
-<table border="0" cellspacing="0"><colgroup width="auto"></colgroup> <colgroup width="auto"></colgroup>
-<tbody>
-<tr>
-<td align="LEFT" height="16"><strong>Field</strong></td>
-<td align="LEFT"><strong>Description</strong></td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Lineup Player</td>
-<td align="LEFT">Player in match lineup</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Inside box shots allowed</td>
-<td align="LEFT">Number of shots faced that were taken inside penalty area</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Outside box shots allowed</td>
-<td align="LEFT">Number of shots faced that were taken outside penalty area</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Big chances allowed</td>
-<td align="LEFT">Number of shots allowed that represented a clear goalscoring chance</td>
-</tr>
-</tbody>
-</table>
+Attribute | Type | Description
+----------|------|-------------
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup
+insidebox | Integer| Number of shots faced that were taken inside penalty area 
+outsidebox | Integer| Number of shots faced that were taken outside penalty area 
+dangerous | Integer| Number of shots allowed that represented a clear goalscoring chance 
 
-# Allowed Goals
+
+## Allowed Goals
 
 This table tracks statistical data related to goals allowed by a goalkeeper.
 
-<table border="0" cellspacing="0"><colgroup width="auto"></colgroup> <colgroup width="auto"></colgroup>
-<tbody>
-<tr>
-<td align="LEFT" height="16"><strong>Field</strong></td>
-<td align="LEFT"><strong>Description</strong></td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Lineup Player</td>
-<td align="LEFT">Player in match lineup</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Inside box goals allowed</td>
-<td align="LEFT">Number of goals conceded that were taken inside penalty area</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Outside box goals allowed</td>
-<td align="LEFT">Number of goals conceded that were taken outside penalty area</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Clean sheets</td>
-<td align="LEFT">Number of clean sheets (i.e. matches without a goal conceded)</td>
-</tr>
-</tbody>
-</table>
+Attribute | Type | Description
+----------|------|-------------
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup
+insidebox | Integer| Number of goals conceded that were taken inside penalty area 
+outsidebox | Integer| Number of goals conceded that were taken outside penalty area 
+is_cleansheet | Boolean| Clean sheet indicator (i.e. no goal conceded)
 
-# Saves
+
+## Saves
 
 This table tracks statistical data related to saves made by a goalkeeper.
 
-<table border="0" cellspacing="0"><colgroup width="auto"></colgroup> <colgroup width="auto"></colgroup>
-<tbody>
-<tr>
-<td align="LEFT" height="16"><strong>Field</strong></td>
-<td align="LEFT"><strong>Description</strong></td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Lineup Player</td>
-<td align="LEFT">Player in match lineup</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Inside box shots saved</td>
-<td align="LEFT">Number of saved shots that were taken inside penalty area</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Outside box shots saved</td>
-<td align="LEFT">Number of saved shots that were taken outside penalty area</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Penalty shots saved</td>
-<td align="LEFT">Number of saved penalty shots</td>
-</tr>
-</tbody>
-</table>
+Attribute | Type | Description
+----------|------|-------------
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup
+insidebox | Integer| Number of saved shots that were taken inside penalty area 
+outsidebox | Integer| Number of saved shots that were taken outside penalty area 
+penalty | Integer| Number of saved penalty shots 
 
-# Actions
+
+## Actions
 
 This table tracks statistical data related to in-match actions made by a goalkeeper.
 
-<table border="0" cellspacing="0"><colgroup width="auto"></colgroup> <colgroup width="auto"></colgroup>
-<tbody>
-<tr>
-<td align="LEFT" height="16"><strong>Field</strong></td>
-<td align="LEFT"><strong>Description</strong></td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Lineup Player</td>
-<td align="LEFT">Player in match lineup</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Number of catches</td>
-<td align="LEFT">Number of balls caught and held by goalkeeper</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Number of punches</td>
-<td align="LEFT">Number of balls punched away by goalkeeper</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Number of unclaimed crosses</td>
-<td align="LEFT">Number of crosses that were not caught or punched by goalkeeper</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Number of successful ball distributions</td>
-<td align="LEFT">Number of passes by goalkeeper that are controlled by a teammate</td>
-</tr>
-<tr>
-<td align="LEFT" height="16">Number of unsuccessful ball distributions</td>
-<td align="LEFT">Number of passes by goalkeeper that are not controlled by a teammate</td>
-</tr>
-</tbody>
-</table>
+Attribute | Type | Description
+----------|------|-------------
+lineup_id | Integer | _Foreign Key (MatchLineups)_: Player in match lineup
+catches | Integer| Number of balls caught and held by goalkeeper 
+punches | Integer| Number of balls punched away by goalkeeper 
+drops | Integer| Number of balls allowed to fall to ground by goalkeeper 
+crosses_noclaim | Integer| Number of crosses that were not caught or punched by goalkeeper 
+distrib_success | Integer| Number of passes by goalkeeper that are controlled by a teammate 
+distrib_failure | Integer| Number of passes by goalkeeper that are not controlled by a teammate 
